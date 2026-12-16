@@ -1,5 +1,5 @@
 
-const http = require("http");
+import http from "node:http";
 
 const PORT = process.env.PORT || 3000;
 const API_KEY = process.env.APIFOOTBALL_KEY;
