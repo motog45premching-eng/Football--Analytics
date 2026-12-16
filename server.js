@@ -62,11 +62,12 @@ const server = http.createServer(async (req, res) => {
     if (u.pathname === "/api/fixtures") {
       const date = u.searchParams.get("date") || new Date().toISOString().slice(0,10);
       const league = u.searchParams.get("league");
-      const key = `fixtures:${date}:${league || "all"}`;
+      const season = Number(u.searchParams.get("season") || 2026);
+      const key = `fixtures:${date}:${league || "all"}:${season}`;
       const result = await getCached(key, TTL.fixtures, async () => {
-        if (league) return (await api("/fixtures", { date, league: Number(league), timezone: TZ })).response;
+        if (league) return (await api("/fixtures", { date, league, season })).response || [];
         // One request per league is only used for a date-specific fixture list.
-        const rows = await Promise.all(LEAGUES.map(id => api("/fixtures", { date, league: id, timezone: TZ })));
+        const rows = await Promise.all(LEAGUES.map(id => api("/fixtures", { date, league: id,season , timezone: TZ })));
         return rows.flatMap(x => x.response || []);
       });
       return send(res, 200, result);
