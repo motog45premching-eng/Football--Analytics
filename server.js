@@ -204,7 +204,7 @@ const server = http.createServer(async (req, res) => {
 
     // PitchAPI match IDs are opaque strings such as m_B8x2K9, not numeric IDs.
     const pitchMatch = path.match(
-      /^\/api\/pitch\/match\/(m_[A-Za-z0-9]{6})(?:\/(shots|stats|advanced|events|lineups|momentum|live))?$/
+      /^\/api\/pitch\/match\/m_[A-Za-z0-9]+(?:\/(shots|stats|advanced|events|lineups|momentum|live))?$/
     );
 
     if (pitchMatch) {
